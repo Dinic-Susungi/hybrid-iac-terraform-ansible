@@ -1,0 +1,14 @@
+---
+# Clones of rhel9-stig-template: password sudo (STIG), Satellite registration.
+ansible_user: ansible-svc
+ansible_become_password: "{{ vault_ansible_become_password }}"
+
+rhel_base_rhsm_mode: satellite
+rhel_base_satellite_server: satellite01.lab.internal
+rhel_base_satellite_org: LAB
+rhel_base_activation_key: "{{ vault_rhsm_activation_key }}"
+
+# Shared NFSv4 export served by nfs01 on the storage VLAN
+nfs_client_server: 10.40.32.10
+nfs_client_export: /srv/nfs/shared
+nfs_client_mount_point: /srv/shared

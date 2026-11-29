@@ -1,0 +1,5 @@
+---
+# Red Hat cloud access (PAYG) images: RHUI repositories, ec2-user with
+# NOPASSWD sudo from the AMI. ansible_user, EFS endpoint and rhsm mode are
+# set by Terraform in the generated hosts.yml.
+nfs_client_mount_point: /srv/shared

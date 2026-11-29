@@ -1,0 +1,27 @@
+---
+lvm_storage_volume_groups:
+  - name: vg_app
+    pvs: "{{ data_disks }}"
+    logical_volumes:
+      - name: lv_app
+        size: 20g
+        fstype: xfs
+        mount: /srv/app
+        mount_opts: defaults,nodev,nosuid
+        owner: root
+        group: root
+        mode: "0755"
+      - name: lv_applogs
+        size: 10g
+        fstype: xfs
+        mount: /var/log/app
+        mount_opts: defaults,nodev,nosuid,noexec
+        owner: root
+        group: root
+        mode: "0750"
+        setype: var_log_t
+
+# Confined consumers of the NFS mount need a boolean (e.g. httpd_use_nfs for
+# Apache). Tomcat from rhel9-ha-loadbalancer-cluster runs as unconfined_service_t,
+# so the app tier needs none.
+nfs_client_selinux_booleans: []

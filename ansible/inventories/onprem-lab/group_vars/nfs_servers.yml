@@ -1,0 +1,24 @@
+---
+# Two 200 GB VMDKs on separate datastores -> LVM RAID1 for the export.
+lvm_storage_volume_groups:
+  - name: vg_nfs
+    pvs: "{{ data_disks }}"
+    logical_volumes:
+      - name: lv_shared
+        size: 150g
+        raid1: true
+        fstype: xfs
+        mount: /srv/nfs/shared
+        mount_opts: defaults,nodev,nosuid
+        owner: root
+        group: root
+        mode: "0775"
+
+nfs_server_exports:
+  - path: /srv/nfs/shared
+    clients:
+      - host: "{{ env_subnets.storage }}"
+        options: rw,sync,root_squash,no_subtree_check,sec=sys
+
+nfs_server_allowed_cidrs:
+  - "{{ env_subnets.storage }}"
