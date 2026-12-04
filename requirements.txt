@@ -1,0 +1,4 @@
+# Controller-side Python dependencies
+ansible-core>=2.15,<2.18
+ansible-lint>=24.2
+yamllint>=1.35
